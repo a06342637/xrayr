@@ -14,12 +14,12 @@ yellow='\033[0;33m'
 plain='\033[0m'
 
 die() {
-  echo -e "${red}Error:${plain} $*" >&2
+  echo -e "${red}错误:${plain} $*" >&2
   exit 1
 }
 
 need_root() {
-  [ "${EUID}" -eq 0 ] || die "run this script as root"
+  [ "${EUID}" -eq 0 ] || die "请使用 root 用户运行"
 }
 
 detect_arch() {
@@ -32,7 +32,7 @@ detect_arch() {
     armv5l|armv5*) echo "linux-arm32-v5" ;;
     s390x) echo "linux-s390x" ;;
     riscv64) echo "linux-riscv64" ;;
-    *) die "unsupported architecture: $(uname -m)" ;;
+    *) die "暂不支持当前架构: $(uname -m)" ;;
   esac
 }
 
@@ -46,7 +46,7 @@ install_base() {
     yum install -y epel-release || true
     yum install -y curl wget unzip tar ca-certificates
   else
-    die "apt-get, dnf, or yum is required"
+    die "系统需要 apt-get、dnf 或 yum"
   fi
 }
 
@@ -107,14 +107,14 @@ install_app() {
   local zip_name="${APP_NAME}-${asset}.zip"
   local url="https://github.com/${REPO}/releases/download/${version}/${zip_name}"
 
-  echo -e "${green}Installing ${APP_NAME} ${version} (${asset})${plain}"
-  curl -fL "$url" -o "${tmp_dir}/${zip_name}" || die "download failed: ${url}"
+  echo -e "${green}开始安装 ${APP_NAME} ${version} (${asset})${plain}"
+  curl -fL "$url" -o "${tmp_dir}/${zip_name}" || die "下载失败: ${url}"
 
   rm -rf "${tmp_dir}/unpack"
   mkdir -p "${tmp_dir}/unpack"
   unzip -q "${tmp_dir}/${zip_name}" -d "${tmp_dir}/unpack"
 
-  [ -f "${tmp_dir}/unpack/${APP_NAME}" ] || die "release package does not contain ${APP_NAME}"
+  [ -f "${tmp_dir}/unpack/${APP_NAME}" ] || die "Release 压缩包里没有 ${APP_NAME} 可执行文件"
 
   mkdir -p "${INSTALL_DIR}" "${CONFIG_DIR}"
   local had_config=0
@@ -140,22 +140,22 @@ install_app() {
   if [ "${had_config}" -eq 1 ]; then
     systemctl restart "${APP_NAME}" || true
   else
-    echo -e "${yellow}Fresh install detected. Edit ${CONFIG_DIR}/config.yml, then run: ${APP_NAME} start${plain}"
+    echo -e "${yellow}检测到首次安装。请先编辑 ${CONFIG_DIR}/config.yml，然后运行: ${APP_NAME} start${plain}"
   fi
 
-  echo -e "${green}${APP_NAME} ${version} installed.${plain}"
-  echo "Config: ${CONFIG_DIR}/config.yml"
-  echo "Command: ${APP_NAME} status | ${APP_NAME} log | ${APP_NAME} restart"
+  echo -e "${green}${APP_NAME} ${version} 安装完成。${plain}"
+  echo "配置文件: ${CONFIG_DIR}/config.yml"
+  echo "常用命令: ${APP_NAME} status | ${APP_NAME} log | ${APP_NAME} restart"
 }
 
 main() {
   need_root
-  command -v systemctl >/dev/null 2>&1 || die "systemd is required"
+  command -v systemctl >/dev/null 2>&1 || die "需要 systemd"
   install_base
 
   local version
   version="$(normalize_version "${1:-}" || true)"
-  [ -n "$version" ] || die "cannot resolve latest release. Push a v* tag first to create a GitHub Release."
+  [ -n "$version" ] || die "无法获取最新 Release。请先推送 v* tag，等待 GitHub Release 构建完成。"
 
   install_app "$version" "$(detect_arch)"
 }

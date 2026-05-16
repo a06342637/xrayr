@@ -15,7 +15,7 @@ yellow='\033[0;33m'
 plain='\033[0m'
 
 need_root() {
-  [ "${EUID}" -eq 0 ] || { echo -e "${red}Error:${plain} run as root" >&2; exit 1; }
+  [ "${EUID}" -eq 0 ] || { echo -e "${red}错误:${plain} 请使用 root 用户运行" >&2; exit 1; }
 }
 
 is_installed() {
@@ -23,7 +23,7 @@ is_installed() {
 }
 
 check_install() {
-  is_installed || { echo -e "${red}${APP_NAME} is not installed${plain}" >&2; exit 1; }
+  is_installed || { echo -e "${red}${APP_NAME} 未安装${plain}" >&2; exit 1; }
 }
 
 install_app() {
@@ -46,7 +46,7 @@ uninstall_app() {
   systemctl reset-failed || true
   rm -rf "${INSTALL_DIR}" "${CONFIG_DIR}"
   rm -f "/usr/bin/${APP_NAME}"
-  echo -e "${green}${APP_NAME} uninstalled${plain}"
+  echo -e "${green}${APP_NAME} 已卸载${plain}"
 }
 
 start_app() {
@@ -104,27 +104,27 @@ update_shell() {
   need_root
   curl -fsSL "${SCRIPT_URL}" -o "/usr/bin/${APP_NAME}"
   chmod +x "/usr/bin/${APP_NAME}"
-  echo -e "${green}${APP_NAME} management script updated${plain}"
+  echo -e "${green}${APP_NAME} 管理脚本已更新${plain}"
 }
 
 usage() {
   cat <<EOF
-${APP_NAME} management
+${APP_NAME} 管理命令
 
-Usage:
-  ${APP_NAME} install [version]
-  ${APP_NAME} update [version]
-  ${APP_NAME} uninstall
-  ${APP_NAME} start
-  ${APP_NAME} stop
-  ${APP_NAME} restart
-  ${APP_NAME} status
-  ${APP_NAME} log
-  ${APP_NAME} enable
-  ${APP_NAME} disable
-  ${APP_NAME} config
-  ${APP_NAME} version
-  ${APP_NAME} update_shell
+用法:
+  ${APP_NAME} install [版本]    安装
+  ${APP_NAME} update [版本]     更新
+  ${APP_NAME} uninstall        卸载
+  ${APP_NAME} start            启动
+  ${APP_NAME} stop             停止
+  ${APP_NAME} restart          重启
+  ${APP_NAME} status           查看状态
+  ${APP_NAME} log              查看日志
+  ${APP_NAME} enable           设置开机自启
+  ${APP_NAME} disable          取消开机自启
+  ${APP_NAME} config           编辑配置
+  ${APP_NAME} version          查看版本
+  ${APP_NAME} update_shell     更新管理脚本
 EOF
 }
 

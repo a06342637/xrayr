@@ -1,3 +1,3 @@
 # bossdsa
 
-See [README.md](README.md).
+中文教程见 [README.md](README.md)。
