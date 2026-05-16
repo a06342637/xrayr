@@ -1,10 +1,13 @@
 # Build
-FROM golang:1.25.3-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.25.3-alpine AS builder
 WORKDIR /app
 COPY . .
+ARG TARGETOS
+ARG TARGETARCH
 ENV CGO_ENABLED=0
 RUN go mod download
-RUN go build -v -o XrayR -trimpath -ldflags "-s -w -buildid="
+RUN GOOS="${TARGETOS:-$(go env GOOS)}" GOARCH="${TARGETARCH:-$(go env GOARCH)}" \
+    go build -v -o XrayR -trimpath -ldflags "-s -w -buildid="
 
 # Release
 FROM alpine
