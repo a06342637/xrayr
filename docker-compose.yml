@@ -1,0 +1,9 @@
+version: "3"
+
+services:
+  bossdsa:
+    image: ghcr.io/bossdsa/bossdsa:latest
+    volumes:
+      - ./config:/etc/bossdsa/
+    restart: always
+    network_mode: host

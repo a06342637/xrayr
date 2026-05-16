@@ -1,0 +1,179 @@
+name: Build and Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    tags:
+      - "v*"
+    paths:
+      - "**/*.go"
+      - "go.mod"
+      - "go.sum"
+      - "*.sh"
+      - "Dockerfile"
+      - "bossdsa.service"
+      - ".github/workflows/*.yml"
+      - "release/config/**"
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "**/*.go"
+      - "go.mod"
+      - "go.sum"
+      - "*.sh"
+      - "Dockerfile"
+      - "bossdsa.service"
+      - ".github/workflows/*.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        goos: [windows, freebsd, openbsd, linux, darwin]
+        goarch: [amd64, 386]
+        exclude:
+          - goarch: 386
+            goos: darwin
+          - goarch: 386
+            goos: openbsd
+        include:
+          - goos: darwin
+            goarch: arm64
+          - goos: linux
+            goarch: arm
+            goarm: 7
+          - goos: linux
+            goarch: arm
+            goarm: 6
+          - goos: linux
+            goarch: arm
+            goarm: 5
+          - goos: android
+            goarch: arm64
+          - goos: linux
+            goarch: arm64
+          - goos: linux
+            goarch: riscv64
+          - goos: linux
+            goarch: mips64
+          - goos: linux
+            goarch: mips64le
+          - goos: linux
+            goarch: mipsle
+          - goos: linux
+            goarch: mips
+          - goos: linux
+            goarch: ppc64le
+          - goos: freebsd
+            goarch: arm64
+          - goos: freebsd
+            goarch: arm
+            goarm: 7
+          - goos: linux
+            goarch: s390x
+
+    runs-on: ubuntu-latest
+    env:
+      GOOS: ${{ matrix.goos }}
+      GOARCH: ${{ matrix.goarch }}
+      GOARM: ${{ matrix.goarm }}
+      CGO_ENABLED: 0
+
+    steps:
+      - name: Checkout codebase
+        uses: actions/checkout@v4
+
+      - name: Resolve asset name
+        id: asset
+        shell: bash
+        run: |
+          key="${GOOS}-${GOARCH}${GOARM:-}${GOMIPS:-}"
+          name="$(jq -r --arg key "$key" '.[$key].friendlyName // empty' < .github/build/friendly-filenames.json)"
+          if [ -z "$name" ]; then
+            echo "No friendly filename for $key" >&2
+            exit 1
+          fi
+          echo "GOOS=$GOOS GOARCH=$GOARCH GOARM=${GOARM:-} ASSET_NAME=$name"
+          echo "ASSET_NAME=$name" >> "$GITHUB_OUTPUT"
+          echo "ASSET_NAME=$name" >> "$GITHUB_ENV"
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.3"
+          cache: true
+
+      - name: Get project dependencies
+        run: go mod download
+
+      - name: Build bossdsa
+        run: |
+          mkdir -p build_assets
+          go build -v -o build_assets/bossdsa -trimpath -ldflags "-s -w -buildid="
+
+      - name: Build MIPS softfloat variant
+        if: matrix.goarch == 'mips' || matrix.goarch == 'mipsle'
+        run: |
+          GOMIPS=softfloat go build -v -o build_assets/bossdsa_softfloat -trimpath -ldflags "-s -w -buildid="
+
+      - name: Rename Windows binary
+        if: matrix.goos == 'windows'
+        run: |
+          mv build_assets/bossdsa build_assets/bossdsa.exe
+
+      - name: Prepare package
+        shell: bash
+        run: |
+          cp README.md build_assets/README.md
+          cp LICENSE build_assets/LICENSE
+          cp release/config/dns.json build_assets/dns.json
+          cp release/config/route.json build_assets/route.json
+          cp release/config/custom_outbound.json build_assets/custom_outbound.json
+          cp release/config/custom_inbound.json build_assets/custom_inbound.json
+          cp release/config/rulelist build_assets/rulelist
+          cp release/config/config.yml.example build_assets/config.yml
+          list=('geoip geoip geoip' 'domain-list-community dlc geosite')
+          for item in "${list[@]}"; do
+            read -r repo branch file <<< "$item"
+            url="https://raw.githubusercontent.com/v2fly/${repo}/release/${branch}.dat"
+            echo "Downloading ${url}"
+            curl -fsSL "$url" -o "build_assets/${file}.dat"
+            hash="$(curl -fsSL "${url}.sha256sum" | awk '{print $1}')"
+            test "$(sha256sum "build_assets/${file}.dat" | awk '{print $1}')" = "$hash"
+          done
+
+      - name: Create ZIP archive
+        shell: bash
+        run: |
+          pushd build_assets
+          touch -mt "$(date +%Y01010000)" *
+          zip -9vr "../bossdsa-${ASSET_NAME}.zip" .
+          popd
+          file="./bossdsa-${ASSET_NAME}.zip"
+          dgst="${file}.dgst"
+          for method in md5 sha1 sha256 sha512; do
+            openssl dgst "-${method}" "$file" | sed 's/([^)]*)//g' >> "$dgst"
+          done
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bossdsa-${{ steps.asset.outputs.ASSET_NAME }}
+          path: |
+            ./bossdsa-${{ steps.asset.outputs.ASSET_NAME }}.zip
+            ./bossdsa-${{ steps.asset.outputs.ASSET_NAME }}.zip.dgst
+
+      - name: Upload release assets
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ./bossdsa-${{ steps.asset.outputs.ASSET_NAME }}.zip
+            ./bossdsa-${{ steps.asset.outputs.ASSET_NAME }}.zip.dgst
+          generate_release_notes: true
