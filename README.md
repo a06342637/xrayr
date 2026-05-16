@@ -154,6 +154,7 @@ vi /etc/XrayR/config.yml
 直接运行：
 
 ```bash
+docker pull ghcr.io/bossdsa/bossdsa:latest
 docker run -d --name XrayR --restart=always --network=host \
   -v /etc/XrayR:/etc/XrayR \
   ghcr.io/bossdsa/bossdsa:latest
@@ -176,6 +177,15 @@ docker rm -f XrayR
 ```bash
 docker compose up -d
 docker compose logs -f
+```
+
+如果 GitHub 镜像下载不稳定，也可以在本仓库目录本地构建镜像：
+
+```bash
+docker build -t xrayr-local .
+docker run -d --name XrayR --restart=always --network=host \
+  -v /etc/XrayR:/etc/XrayR \
+  xrayr-local
 ```
 
 ## 发布说明
