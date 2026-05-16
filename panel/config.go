@@ -1,8 +1,8 @@
 package panel
 
 import (
-	"github.com/bossdsa/bossdsa/api"
-	"github.com/bossdsa/bossdsa/service/controller"
+	"github.com/XrayR-project/XrayR/api"
+	"github.com/XrayR-project/XrayR/service/controller"
 )
 
 type Config struct {

@@ -27,8 +27,8 @@ import (
 	"github.com/xtls/xray-core/transport"
 	"github.com/xtls/xray-core/transport/pipe"
 
-	"github.com/bossdsa/bossdsa/common/limiter"
-	"github.com/bossdsa/bossdsa/common/rule"
+	"github.com/XrayR-project/XrayR/common/limiter"
+	"github.com/XrayR-project/XrayR/common/rule"
 )
 
 var errSniffingTimeout = newError("timeout on sniffing")
@@ -93,7 +93,7 @@ func (r *cachedReader) Interrupt() {
 }
 
 // DefaultDispatcher is a custom implementation that embeds the official dispatcher
-// and adds bossdsa-specific features like rate limiting and rule management.
+// and adds XrayR-specific features like rate limiting and rule management.
 type DefaultDispatcher struct {
 	*dispatcher.DefaultDispatcher
 	ohm         outbound.Manager

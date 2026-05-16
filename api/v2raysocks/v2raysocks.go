@@ -19,7 +19,7 @@ import (
 	"github.com/sagernet/sing-shadowsocks/shadowaead_2022"
 	C "github.com/sagernet/sing/common"
 
-	"github.com/bossdsa/bossdsa/api"
+	"github.com/XrayR-project/XrayR/api"
 )
 
 // APIClient create an api client to the panel.
@@ -43,7 +43,7 @@ type APIClient struct {
 func New(apiConfig *api.Config) *APIClient {
 
 	client := resty.New()
-	client.SetHeader("User-Agent", "bossdsa/0.9.6")
+	client.SetHeader("User-Agent", "XrayR/0.9.6")
 	client.SetRetryCount(3)
 	if apiConfig.Timeout > 0 {
 		client.SetTimeout(time.Duration(apiConfig.Timeout) * time.Second)

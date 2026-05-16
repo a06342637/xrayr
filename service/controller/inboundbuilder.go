@@ -15,8 +15,8 @@ import (
 	"github.com/xtls/xray-core/core"
 	"github.com/xtls/xray-core/infra/conf"
 
-	"github.com/bossdsa/bossdsa/api"
-	"github.com/bossdsa/bossdsa/common/mylego"
+	"github.com/XrayR-project/XrayR/api"
+	"github.com/XrayR-project/XrayR/common/mylego"
 )
 
 // InboundBuilder build Inbound config for different protocol

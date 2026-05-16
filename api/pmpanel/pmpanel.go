@@ -14,7 +14,7 @@ import (
 
 	"github.com/go-resty/resty/v2"
 
-	"github.com/bossdsa/bossdsa/api"
+	"github.com/XrayR-project/XrayR/api"
 )
 
 // APIClient create a api client to the panel.

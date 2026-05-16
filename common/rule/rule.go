@@ -12,7 +12,7 @@ import (
 	mapset "github.com/deckarep/golang-set"
 	"github.com/xtls/xray-core/common/errors"
 
-	"github.com/bossdsa/bossdsa/api"
+	"github.com/XrayR-project/XrayR/api"
 )
 
 type Manager struct {

@@ -1,121 +1,198 @@
-# bossdsa
+# XrayR
 
-`bossdsa` 是一个基于 Xray-core 的后端服务，支持对接多种面板，适合用 systemd 部署。
+这是迁移到 `bossdsa/bossdsa` 仓库的 XrayR。项目名称、命令、二进制名、配置目录仍然保持 `XrayR`，只是下载地址和镜像地址改到当前仓库。
+
+## 支持内容
+
+协议支持：
+
+- V2ray / VMess
+- VLESS
+- Trojan
+- Shadowsocks
+- XTLS / REALITY 等 Xray-core 支持的能力
+
+面板支持：
+
+- sspanel-uim
+- v2board
+- PMPanel
+- ProxyPanel
+- WHMCS / V2RaySocks
+- GoV2Panel
+- BunPanel
+
+也就是说，原 XrayR 支持的协议、面板和客户端下发方式都保留，不改成 `bossdsa`。
 
 ## 一键安装
 
-在 Linux 服务器上用 `root` 执行：
+在 Linux 服务器上使用 `root` 执行：
 
 ```bash
 bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master)
 ```
 
-如果要安装指定版本：
+安装指定版本：
 
 ```bash
-bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master) v0.9.8
+bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master) v0.9.9
 ```
 
-安装完成后，配置目录是：
+安装后路径：
 
 ```bash
-/etc/bossdsa/
+/usr/local/XrayR/XrayR
+/etc/XrayR/config.yml
+/usr/bin/XrayR
+/usr/bin/xrayr
 ```
 
-主配置文件是：
+首次安装会复制默认配置，但不会强制启动。先编辑配置：
 
 ```bash
-/etc/bossdsa/config.yml
+XrayR config
 ```
 
-首次安装会复制默认配置，但不会强制启动。先改好配置，再启动：
+然后启动：
 
 ```bash
-bossdsa config
-bossdsa start
-bossdsa status
-bossdsa log
+XrayR start
+XrayR status
+XrayR log
 ```
 
 ## 常用命令
 
 ```bash
-bossdsa start          # 启动
-bossdsa stop           # 停止
-bossdsa restart        # 重启
-bossdsa status         # 查看状态
-bossdsa log            # 查看日志
-bossdsa config         # 编辑配置
-bossdsa update         # 更新到最新版本
-bossdsa update v0.9.8  # 更新到指定版本
-bossdsa version        # 查看版本
-bossdsa uninstall      # 卸载
+XrayR start          # 启动
+XrayR stop           # 停止
+XrayR restart        # 重启
+XrayR status         # 查看状态
+XrayR log            # 查看日志
+XrayR config         # 编辑配置
+XrayR update         # 更新到最新版本
+XrayR update v0.9.9  # 更新到指定版本
+XrayR version        # 查看版本
+XrayR uninstall      # 卸载
 ```
 
-## 配置说明
+小写命令也保留：
 
-默认配置模板在仓库里：
+```bash
+xrayr status
+xrayr restart
+```
+
+## 配置教程
+
+配置模板在：
 
 ```bash
 release/config/config.yml.example
 ```
 
-安装后会复制到：
+安装后复制到：
 
 ```bash
-/etc/bossdsa/config.yml
+/etc/XrayR/config.yml
 ```
 
-你主要需要修改：
+主要改这些项：
 
 ```yaml
-ApiHost: "https://你的面板地址"
-ApiKey: "你的节点密钥"
-NodeID: 1
+Nodes:
+  - PanelType: "NewV2board"
+    ApiConfig:
+      ApiHost: "https://你的面板地址"
+      ApiKey: "你的节点密钥"
+      NodeID: 1
+      NodeType: V2ray
+```
+
+`NodeType` 按你的面板节点类型填写，例如：
+
+```yaml
 NodeType: V2ray
+NodeType: Trojan
+NodeType: Shadowsocks
 ```
 
-其他常见文件：
+常见配置文件：
 
 ```bash
-/etc/bossdsa/dns.json
-/etc/bossdsa/route.json
-/etc/bossdsa/custom_inbound.json
-/etc/bossdsa/custom_outbound.json
-/etc/bossdsa/rulelist
+/etc/XrayR/dns.json
+/etc/XrayR/route.json
+/etc/XrayR/custom_inbound.json
+/etc/XrayR/custom_outbound.json
+/etc/XrayR/rulelist
 ```
 
-修改配置后重启：
+改完配置后重启：
 
 ```bash
-bossdsa restart
+XrayR restart
 ```
 
-## 发布新版本
-
-推送一个 `v*` tag 会自动触发 GitHub Actions，生成 Linux 64 位和 ARM64 的 ZIP 包。
-
-示例：
+看日志排错：
 
 ```bash
-git tag v0.9.8
-git push origin v0.9.8
+XrayR log
 ```
 
-Release 生成完成后，一键安装脚本会自动下载最新 Release。
+## Docker 本地部署
 
-## 仓库结构
+不需要 Docker 账号。只要服务器安装了 Docker，就可以拉公开镜像。
+
+先准备配置：
 
 ```bash
-install.sh                # 一键安装脚本
-bossdsa.sh                # 服务器上的管理命令脚本
-bossdsa.service           # systemd 服务文件
-Dockerfile                # Docker 镜像构建文件
-docker-compose.yml        # Docker Compose 示例
-release/config/           # 默认配置模板和规则文件
-.github/workflows/        # 自动构建 Release 和 Docker 镜像
+mkdir -p /etc/XrayR
+cp release/config/config.yml.example /etc/XrayR/config.yml
+vi /etc/XrayR/config.yml
 ```
 
-## 许可
+直接运行：
 
-本项目使用 MPL-2.0 许可证，见 [LICENSE](LICENSE)。
+```bash
+docker run -d --name XrayR --restart=always --network=host \
+  -v /etc/XrayR:/etc/XrayR \
+  ghcr.io/bossdsa/bossdsa:latest
+```
+
+查看日志：
+
+```bash
+docker logs -f XrayR
+```
+
+停止并删除：
+
+```bash
+docker rm -f XrayR
+```
+
+也可以用仓库里的 `docker-compose.yml`：
+
+```bash
+docker compose up -d
+docker compose logs -f
+```
+
+## 发布说明
+
+推送 `v*` tag 会自动生成 Release 压缩包，文件名保持原来的格式：
+
+```bash
+XrayR-linux-64.zip
+XrayR-linux-arm64-v8a.zip
+```
+
+Docker 镜像发布到：
+
+```bash
+ghcr.io/bossdsa/bossdsa:latest
+```
+
+## 许可证
+
+本项目保留原 MPL-2.0 许可证，见 [LICENSE](LICENSE)。

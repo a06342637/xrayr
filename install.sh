@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_NAME="bossdsa"
+APP_NAME="XrayR"
 REPO="bossdsa/bossdsa"
 INSTALL_DIR="/usr/local/${APP_NAME}"
 CONFIG_DIR="/etc/${APP_NAME}"
@@ -131,6 +131,7 @@ install_manager() {
     "https://api.github.com/repos/${REPO}/contents/${APP_NAME}.sh?ref=master" \
     -o "${MANAGER_BIN}"
   chmod +x "${MANAGER_BIN}"
+  ln -sf "${MANAGER_BIN}" /usr/bin/xrayr
 }
 
 install_app() {
@@ -175,7 +176,7 @@ install_app() {
   if [ "${had_config}" -eq 1 ]; then
     systemctl restart "${APP_NAME}" || true
   else
-    echo -e "${yellow}检测到首次安装。请先编辑 ${CONFIG_DIR}/config.yml，然后运行: ${APP_NAME} start${plain}"
+    echo -e "${yellow}首次安装完成。请先编辑 ${CONFIG_DIR}/config.yml，然后运行: ${APP_NAME} start${plain}"
   fi
 
   echo -e "${green}${APP_NAME} ${version} 安装完成。${plain}"
@@ -190,7 +191,7 @@ main() {
 
   local version
   version="$(normalize_version "${1:-}" || true)"
-  [ -n "$version" ] || die "无法获取最新 Release。请先推送 v* tag，等待 GitHub Release 构建完成。"
+  [ -n "$version" ] || die "无法获取最新 Release。请先等待 GitHub Release 构建完成。"
 
   install_app "$version" "$(detect_arch)"
 }

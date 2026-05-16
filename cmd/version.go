@@ -7,15 +7,15 @@ import (
 )
 
 var (
-	version  = "0.9.8"
-	codename = "bossdsa"
-	intro    = "支持多面板的 Xray 后端服务"
+	version  = "0.9.6"
+	codename = "XrayR"
+	intro    = "A Xray backend that supports many panels"
 )
 
 func init() {
 	rootCmd.AddCommand(&cobra.Command{
 		Use:   "version",
-		Short: "打印 bossdsa 当前版本",
+		Short: "Print current version of XrayR",
 		Run: func(cmd *cobra.Command, args []string) {
 			showVersion()
 		},

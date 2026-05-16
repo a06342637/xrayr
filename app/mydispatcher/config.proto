@@ -1,9 +1,9 @@
 syntax = "proto3";
 
-package bossdsa.app.mydispatcher;
-option csharp_namespace = "bossdsa.App.Mydispatcher";
-option go_package = "github.com/bossdsa/bossdsa/app/mydispatcher";
-option java_package = "com.bossdsa.app.mydispatcher";
+package xrayr.app.mydispatcher;
+option csharp_namespace = "XrayR.App.Mydispatcher";
+option go_package = "github.com/XrayR-project/XrayR/app/mydispatcher";
+option java_package = "com.xrayr.app.mydispatcher";
 option java_multiple_files = true;
 
 message SessionConfig {

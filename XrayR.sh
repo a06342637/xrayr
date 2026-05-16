@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_NAME="bossdsa"
+APP_NAME="XrayR"
 REPO="bossdsa/bossdsa"
 INSTALL_DIR="/usr/local/${APP_NAME}"
 CONFIG_DIR="/etc/${APP_NAME}"
@@ -11,7 +11,6 @@ SCRIPT_URL="https://api.github.com/repos/${REPO}/contents/${APP_NAME}.sh?ref=mas
 
 red='\033[0;31m'
 green='\033[0;32m'
-yellow='\033[0;33m'
 plain='\033[0m'
 
 need_root() {
@@ -45,7 +44,7 @@ uninstall_app() {
   systemctl daemon-reload
   systemctl reset-failed || true
   rm -rf "${INSTALL_DIR}" "${CONFIG_DIR}"
-  rm -f "/usr/bin/${APP_NAME}"
+  rm -f "/usr/bin/${APP_NAME}" /usr/bin/xrayr
   echo -e "${green}${APP_NAME} 已卸载${plain}"
 }
 
@@ -104,6 +103,7 @@ update_shell() {
   need_root
   curl -fsSL -H "Accept: application/vnd.github.raw" "${SCRIPT_URL}" -o "/usr/bin/${APP_NAME}"
   chmod +x "/usr/bin/${APP_NAME}"
+  ln -sf "/usr/bin/${APP_NAME}" /usr/bin/xrayr
   echo -e "${green}${APP_NAME} 管理脚本已更新${plain}"
 }
 
