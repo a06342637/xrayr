@@ -82,7 +82,10 @@ jobs:
             --output "type=docker,dest=docker-backup/XrayR-docker-${{ matrix.suffix }}.tar" \
             .
           gzip -9 "docker-backup/XrayR-docker-${{ matrix.suffix }}.tar"
-          sha256sum "docker-backup/XrayR-docker-${{ matrix.suffix }}.tar.gz" > "docker-backup/XrayR-docker-${{ matrix.suffix }}.tar.gz.sha256"
+          (
+            cd docker-backup
+            sha256sum "XrayR-docker-${{ matrix.suffix }}.tar.gz" > "XrayR-docker-${{ matrix.suffix }}.tar.gz.sha256"
+          )
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
