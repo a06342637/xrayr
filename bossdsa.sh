@@ -6,8 +6,8 @@ REPO="bossdsa/bossdsa"
 INSTALL_DIR="/usr/local/${APP_NAME}"
 CONFIG_DIR="/etc/${APP_NAME}"
 SERVICE_NAME="${APP_NAME}"
-INSTALL_URL="https://raw.githubusercontent.com/${REPO}/master/install.sh"
-SCRIPT_URL="https://raw.githubusercontent.com/${REPO}/master/${APP_NAME}.sh"
+INSTALL_URL="https://api.github.com/repos/${REPO}/contents/install.sh?ref=master"
+SCRIPT_URL="https://api.github.com/repos/${REPO}/contents/${APP_NAME}.sh?ref=master"
 
 red='\033[0;31m'
 green='\033[0;32m'
@@ -28,12 +28,12 @@ check_install() {
 
 install_app() {
   need_root
-  bash <(curl -fsSL "${INSTALL_URL}") "${1:-}"
+  bash <(curl -fsSL -H "Accept: application/vnd.github.raw" "${INSTALL_URL}") "${1:-}"
 }
 
 update_app() {
   need_root
-  bash <(curl -fsSL "${INSTALL_URL}") "${1:-}"
+  bash <(curl -fsSL -H "Accept: application/vnd.github.raw" "${INSTALL_URL}") "${1:-}"
 }
 
 uninstall_app() {
@@ -102,7 +102,7 @@ version_app() {
 
 update_shell() {
   need_root
-  curl -fsSL "${SCRIPT_URL}" -o "/usr/bin/${APP_NAME}"
+  curl -fsSL -H "Accept: application/vnd.github.raw" "${SCRIPT_URL}" -o "/usr/bin/${APP_NAME}"
   chmod +x "/usr/bin/${APP_NAME}"
   echo -e "${green}${APP_NAME} 管理脚本已更新${plain}"
 }

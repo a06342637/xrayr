@@ -127,7 +127,9 @@ EOF
 }
 
 install_manager() {
-  curl -fsSL "https://raw.githubusercontent.com/${REPO}/master/${APP_NAME}.sh" -o "${MANAGER_BIN}"
+  curl -fsSL -H "Accept: application/vnd.github.raw" \
+    "https://api.github.com/repos/${REPO}/contents/${APP_NAME}.sh?ref=master" \
+    -o "${MANAGER_BIN}"
   chmod +x "${MANAGER_BIN}"
 }
 

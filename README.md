@@ -7,13 +7,13 @@
 在 Linux 服务器上用 `root` 执行：
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/bossdsa/bossdsa/master/install.sh)
+bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master)
 ```
 
 如果要安装指定版本：
 
 ```bash
-bash <(curl -Ls https://raw.githubusercontent.com/bossdsa/bossdsa/master/install.sh) v0.9.7
+bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master) v0.9.7
 ```
 
 安装完成后，配置目录是：
