@@ -7,7 +7,7 @@ import (
 )
 
 var (
-	version  = "0.9.7"
+	version  = "0.9.8"
 	codename = "bossdsa"
 	intro    = "支持多面板的 Xray 后端服务"
 )
