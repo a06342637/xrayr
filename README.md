@@ -24,6 +24,13 @@
 
 也就是说，原 XrayR 支持的协议、面板和客户端下发方式都保留，不改成 `bossdsa`。
 
+平台支持：
+
+- Release 二进制包保留原 XrayR 的多平台构建：Linux、Windows、macOS、FreeBSD、OpenBSD、Android
+- Linux 额外包含 amd64、386、arm、arm64、mips、mipsle、mips64、mips64le、riscv64、s390x、ppc64le 等架构
+- Docker 在线镜像支持 `linux/amd64` 和 `linux/arm64`
+- Docker 离线备份镜像也会随 Release 上传，防止在线镜像失效
+
 ## 一键安装
 
 在 Linux 服务器上使用 `root` 执行：
@@ -35,7 +42,7 @@ bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/r
 安装指定版本：
 
 ```bash
-bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master) v0.9.9
+bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master) v0.9.10
 ```
 
 安装后路径：
@@ -71,7 +78,7 @@ XrayR status         # 查看状态
 XrayR log            # 查看日志
 XrayR config         # 编辑配置
 XrayR update         # 更新到最新版本
-XrayR update v0.9.9  # 更新到指定版本
+XrayR update v0.9.10 # 更新到指定版本
 XrayR version        # 查看版本
 XrayR uninstall      # 卸载
 ```
@@ -172,6 +179,37 @@ docker logs -f XrayR
 docker rm -f XrayR
 ```
 
+## Docker 离线备份
+
+为了防止在线 Docker 镜像被删除或拉不下来，每个 `v*` Release 会额外上传 Docker 镜像备份包。固定说明目录在：
+
+```bash
+docker-backup/
+```
+
+Release 里会有这些文件：
+
+```bash
+XrayR-docker-linux-amd64.tar.gz
+XrayR-docker-linux-amd64.tar.gz.sha256
+XrayR-docker-linux-arm64.tar.gz
+XrayR-docker-linux-arm64.tar.gz.sha256
+```
+
+普通 Intel / AMD 服务器下载 `linux-amd64`，ARM64 服务器下载 `linux-arm64`。导入方式：
+
+```bash
+wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-amd64.tar.gz
+wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-amd64.tar.gz.sha256
+sha256sum -c XrayR-docker-linux-amd64.tar.gz.sha256
+gunzip -c XrayR-docker-linux-amd64.tar.gz | docker load
+docker run -d --name XrayR --restart=always --network=host \
+  -v /etc/XrayR:/etc/XrayR \
+  xrayr:latest
+```
+
+更详细的说明见 [docker-backup/README.md](docker-backup/README.md)。
+
 也可以用仓库里的 `docker-compose.yml`：
 
 ```bash
@@ -202,6 +240,8 @@ Docker 镜像发布到：
 ```bash
 ghcr.io/bossdsa/bossdsa:latest
 ```
+
+Docker 离线备份也会上传到同一个 Release 附件里，固定说明目录是 `docker-backup/`。
 
 ## 许可证
 
