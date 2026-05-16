@@ -67,6 +67,40 @@ normalize_version() {
   esac
 }
 
+release_asset_api_url() {
+  local version="$1"
+  local asset_name="$2"
+
+  curl -fsSL "https://api.github.com/repos/${REPO}/releases/tags/${version}" |
+    awk -v target="\"name\": \"${asset_name}\"" '
+      /"url": "https:\/\/api.github.com\/repos\/.*\/releases\/assets\// {
+        url = $2
+        gsub(/[",]/, "", url)
+      }
+      index($0, target) {
+        print url
+        exit
+      }
+    '
+}
+
+download_asset() {
+  local version="$1"
+  local zip_name="$2"
+  local dest="$3"
+  local url="https://github.com/${REPO}/releases/download/${version}/${zip_name}"
+
+  if curl -fL "$url" -o "$dest"; then
+    return 0
+  fi
+
+  echo -e "${yellow}普通下载失败，尝试使用 GitHub API 下载...${plain}"
+  local api_url
+  api_url="$(release_asset_api_url "$version" "$zip_name")"
+  [ -n "$api_url" ] || die "找不到 Release 资产: ${zip_name}"
+  curl -fL -H "Accept: application/octet-stream" "$api_url" -o "$dest"
+}
+
 write_service() {
   cat > "${SERVICE_FILE}" <<EOF
 [Unit]
@@ -105,10 +139,9 @@ install_app() {
   trap "rm -rf '${tmp_dir}'" EXIT
 
   local zip_name="${APP_NAME}-${asset}.zip"
-  local url="https://github.com/${REPO}/releases/download/${version}/${zip_name}"
 
   echo -e "${green}开始安装 ${APP_NAME} ${version} (${asset})${plain}"
-  curl -fL "$url" -o "${tmp_dir}/${zip_name}" || die "下载失败: ${url}"
+  download_asset "$version" "$zip_name" "${tmp_dir}/${zip_name}" || die "下载失败: ${zip_name}"
 
   rm -rf "${tmp_dir}/unpack"
   mkdir -p "${tmp_dir}/unpack"
