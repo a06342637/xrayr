@@ -4,6 +4,12 @@
 
 真正的 Docker 离线镜像会随每个 `v*` Release 上传到 GitHub Release 附件里。这样做是为了避免把几十 MB 甚至更大的镜像 tar 包直接塞进 git 仓库。
 
+完整 Docker 部署、配置文件填写、日志查看、更新镜像说明见：
+
+```bash
+DOCKER-使用说明.md
+```
+
 当前版本：
 
 ```bash
@@ -68,6 +74,20 @@ xrayr:latest
 mkdir -p /etc/XrayR
 vi /etc/XrayR/config.yml
 ```
+
+配置文件最少要改 `Nodes` 里的面板信息：
+
+```yaml
+Nodes:
+  - PanelType: "NewV2board"
+    ApiConfig:
+      ApiHost: "https://你的面板地址"
+      ApiKey: "你的节点密钥"
+      NodeID: 1
+      NodeType: V2ray
+```
+
+`PanelType` 是面板类型，`ApiHost` 是面板地址，`ApiKey` 是节点密钥，`NodeID` 是节点 ID，`NodeType` 是节点协议类型。更完整的配置说明见 [DOCKER-使用说明.md](../DOCKER-使用说明.md)。
 
 运行：
 

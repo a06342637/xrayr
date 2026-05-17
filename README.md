@@ -18,6 +18,12 @@ Docker 服务器建议用在线镜像：
 docker pull ghcr.io/bossdsa/bossdsa:latest
 ```
 
+Docker 详细教程看这里：
+
+```bash
+DOCKER-使用说明.md
+```
+
 如果担心 GitHub Container Registry 以后不能拉镜像，就下载 Release 里的 Docker 离线备份：
 
 ```bash
@@ -219,6 +225,8 @@ XrayR log
 
 不需要 Docker 账号。只要服务器安装了 Docker，就可以拉公开镜像。
 
+完整 Docker 教程见 [DOCKER-使用说明.md](DOCKER-使用说明.md)，里面写了在线部署、离线部署、配置文件怎么填、怎么查看日志、怎么更新镜像。
+
 先准备配置目录：
 
 ```bash
@@ -242,6 +250,20 @@ curl -L -H "Accept: application/vnd.github.raw" -o /etc/XrayR/config.yml https:/
 ```bash
 vi /etc/XrayR/config.yml
 ```
+
+配置里最少要改这些：
+
+```yaml
+Nodes:
+  - PanelType: "NewV2board"
+    ApiConfig:
+      ApiHost: "https://你的面板地址"
+      ApiKey: "你的节点密钥"
+      NodeID: 1
+      NodeType: V2ray
+```
+
+`PanelType` 填你的面板类型，`NodeType` 填面板里这个节点的协议类型。详细字段解释见 [DOCKER-使用说明.md](DOCKER-使用说明.md)。
 
 运行容器：
 
@@ -280,6 +302,12 @@ docker compose logs -f
 ## Docker 离线备份部署
 
 每个 `v*` Release 会额外上传 Docker 离线镜像，防止在线镜像被删除或拉不下来。
+
+桌面本地备份里也已经保存了 Docker 离线镜像。位置是：
+
+```bash
+C:\Users\adminuser\Desktop\xrayr\releases\v0.9.10\assets
+```
 
 Release 位置：
 
