@@ -4,6 +4,8 @@
 
 真正的 Docker 离线镜像会随每个 `v*` Release 上传到 GitHub Release 附件里。这样做是为了避免把几十 MB 甚至更大的镜像 tar 包直接塞进 git 仓库。
 
+这些 Docker 镜像可以完全离线部署。服务器不需要 Docker 账号，不需要 Docker Hub，也不需要从 GHCR 在线拉镜像；把 `.tar.gz` 镜像包和 `.sha256` 校验文件复制到服务器后，用 `docker load` 导入即可。
+
 完整 Docker 部署、配置文件填写、日志查看、更新镜像说明见：
 
 ```bash
@@ -127,6 +129,20 @@ C:\Users\adminuser\Desktop\xrayr
 
 ```bash
 C:\Users\adminuser\Desktop\xrayr\releases\v0.9.10\assets
+```
+
+如果 GitHub Release 也打不开，就从这个桌面目录复制离线镜像到服务器：
+
+```bash
+XrayR-docker-linux-amd64.tar.gz
+XrayR-docker-linux-amd64.tar.gz.sha256
+```
+
+或者 ARM64 服务器复制：
+
+```bash
+XrayR-docker-linux-arm64.tar.gz
+XrayR-docker-linux-arm64.tar.gz.sha256
 ```
 
 ## 在线镜像

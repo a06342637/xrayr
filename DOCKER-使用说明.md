@@ -91,6 +91,8 @@ docker logs -f XrayR
 
 如果 GitHub Container Registry 拉不下来，或者以后在线镜像没了，用 Release 里的 Docker 离线备份。
 
+Docker 可以完全离线部署。你只需要提前准备好两个文件：一个镜像包 `.tar.gz`，一个校验文件 `.sha256`。把这两个文件复制到服务器后，用 `docker load` 导入即可，不需要 Docker 账号，也不需要访问 Docker Hub。
+
 普通 Intel / AMD 服务器下载：
 
 ```bash
@@ -167,6 +169,21 @@ XrayR-docker-linux-arm64.tar.gz.sha256
 ```
 
 复制到服务器后，按上一节的 `sha256sum`、`docker load`、`docker run` 命令执行。
+
+完整离线部署流程是：
+
+```bash
+sha256sum -c XrayR-docker-linux-amd64.tar.gz.sha256
+gunzip -c XrayR-docker-linux-amd64.tar.gz | docker load
+mkdir -p /etc/XrayR
+vi /etc/XrayR/config.yml
+docker run -d --name XrayR --restart=always --network=host \
+  -v /etc/XrayR:/etc/XrayR \
+  xrayr:latest
+docker logs -f XrayR
+```
+
+ARM64 服务器把文件名里的 `linux-amd64` 改成 `linux-arm64`。
 
 ## 配置文件怎么写
 

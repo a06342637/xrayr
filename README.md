@@ -4,6 +4,8 @@
 
 只要这个仓库、Release 或你的本地备份还在，原来的 `XrayR-project/XrayR` 删除仓库、删除 Release、删除 Docker 镜像，都不会影响这里已经发布的 `v0.9.10`。
 
+本项目支持在线部署，也支持离线部署。离线部署可以不用 Docker Hub、也不用登录 Docker 账号；只要你提前保存好 Release 附件或桌面本地备份，就能在服务器上导入 Docker 镜像或解压普通安装包运行。
+
 ## 你应该用哪个方式
 
 普通 Linux 服务器建议用一键安装：
@@ -29,6 +31,12 @@ DOCKER-使用说明.md
 ```bash
 XrayR-docker-linux-amd64.tar.gz
 XrayR-docker-linux-arm64.tar.gz
+```
+
+完全离线部署看这一节：
+
+```bash
+Docker 离线备份部署
 ```
 
 ## 支持内容
@@ -303,6 +311,8 @@ docker compose logs -f
 
 每个 `v*` Release 会额外上传 Docker 离线镜像，防止在线镜像被删除或拉不下来。
 
+这一节就是 Docker 的完全离线部署方式。服务器不需要登录 Docker 账号，也不需要从 Docker Hub 拉镜像；只要把 `.tar.gz` 镜像包和 `.sha256` 校验文件复制到服务器，就可以 `docker load` 导入运行。
+
 桌面本地备份里也已经保存了 Docker 离线镜像。位置是：
 
 ```bash
@@ -329,6 +339,12 @@ XrayR-docker-linux-arm64.tar.gz
 XrayR-docker-linux-arm64.tar.gz.sha256
 ```
 
+如果你不走 GitHub 下载，也可以直接从桌面本地备份复制同名文件到服务器：
+
+```bash
+C:\Users\adminuser\Desktop\xrayr\releases\v0.9.10\assets
+```
+
 以普通 Intel / AMD 服务器为例：
 
 ```bash
@@ -353,6 +369,39 @@ docker run -d --name XrayR --restart=always --network=host \
 ```
 
 更详细的离线镜像说明见 [docker-backup/README.md](docker-backup/README.md)。
+
+## 普通安装包离线部署
+
+如果服务器不用 Docker，也可以离线部署普通二进制包。
+
+需要准备这些文件：
+
+```bash
+XrayR-linux-64.zip
+XrayR-linux-64.zip.dgst
+```
+
+ARM64 服务器用：
+
+```bash
+XrayR-linux-arm64-v8a.zip
+XrayR-linux-arm64-v8a.zip.dgst
+```
+
+这些文件在 GitHub Release 里，也已经备份到本地桌面：
+
+```bash
+C:\Users\adminuser\Desktop\xrayr\releases\v0.9.10\assets
+```
+
+把对应 zip 复制到服务器后执行：
+
+```bash
+unzip XrayR-linux-64.zip
+chmod +x XrayR
+vi config.yml
+./XrayR --config config.yml
+```
 
 ## 本地构建 Docker 镜像
 
