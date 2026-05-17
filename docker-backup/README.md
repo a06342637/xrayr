@@ -1,52 +1,68 @@
-# Docker 镜像备份说明
+# Docker 离线镜像备份说明
 
-这个目录用于说明 Docker 镜像备份的固定位置和恢复方法。
+这个目录只放说明，不直接放 Docker 镜像大文件。
 
-真正的 Docker 镜像包不会直接提交到 git 仓库里，因为镜像 tar 包通常很大，容易超过 GitHub 普通仓库文件限制。每次发布 `v*` 版本时，GitHub Actions 会自动把离线镜像备份上传到同一个 Release 的附件里。
+真正的 Docker 离线镜像会随每个 `v*` Release 上传到 GitHub Release 附件里。这样做是为了避免把几十 MB 甚至更大的镜像 tar 包直接塞进 git 仓库。
 
-## 备份文件
+当前版本：
 
-Release 里会包含这些 Docker 备份文件：
+```bash
+v0.9.10
+```
+
+Release 地址：
+
+```bash
+https://github.com/bossdsa/bossdsa/releases/tag/v0.9.10
+```
+
+## 文件怎么选
+
+普通 Intel / AMD 服务器下载：
 
 ```bash
 XrayR-docker-linux-amd64.tar.gz
 XrayR-docker-linux-amd64.tar.gz.sha256
+```
+
+ARM64 服务器下载：
+
+```bash
 XrayR-docker-linux-arm64.tar.gz
 XrayR-docker-linux-arm64.tar.gz.sha256
 ```
 
-选择方法：
+`.tar.gz` 是 Docker 镜像备份包，`.sha256` 是校验文件。
 
-- 普通 Intel / AMD 服务器：下载 `linux-amd64`
-- ARM64 服务器：下载 `linux-arm64`
+## 在线下载并导入
 
-## 下载备份镜像
-
-下面以 `v0.9.10` 的 `linux-amd64` 为例：
+普通 Intel / AMD 服务器：
 
 ```bash
 wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-amd64.tar.gz
 wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-amd64.tar.gz.sha256
 sha256sum -c XrayR-docker-linux-amd64.tar.gz.sha256
-```
-
-ARM64 服务器把命令里的 `linux-amd64` 改成 `linux-arm64`。
-
-## 导入并运行
-
-导入镜像：
-
-```bash
 gunzip -c XrayR-docker-linux-amd64.tar.gz | docker load
 ```
 
-导入后镜像名是：
+ARM64 服务器：
+
+```bash
+wget -O XrayR-docker-linux-arm64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-arm64.tar.gz
+wget -O XrayR-docker-linux-arm64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-arm64.tar.gz.sha256
+sha256sum -c XrayR-docker-linux-arm64.tar.gz.sha256
+gunzip -c XrayR-docker-linux-arm64.tar.gz | docker load
+```
+
+导入后的镜像名是：
 
 ```bash
 xrayr:latest
 ```
 
-准备配置：
+## 运行容器
+
+先准备配置：
 
 ```bash
 mkdir -p /etc/XrayR
@@ -67,12 +83,38 @@ docker run -d --name XrayR --restart=always --network=host \
 docker logs -f XrayR
 ```
 
+重启：
+
+```bash
+docker restart XrayR
+```
+
+停止并删除：
+
+```bash
+docker rm -f XrayR
+```
+
+## 本地备份在哪里
+
+桌面也有一份完整本地备份：
+
+```bash
+C:\Users\adminuser\Desktop\xrayr
+```
+
+如果 GitHub Release 以后也没了，就从桌面备份里的这个目录拿 Docker 镜像：
+
+```bash
+C:\Users\adminuser\Desktop\xrayr\releases\v0.9.10\assets
+```
+
 ## 在线镜像
 
-如果 GitHub Container Registry 还能正常访问，可以直接拉在线镜像，不需要 Docker 账号：
+如果 GitHub Container Registry 能正常访问，可以直接拉在线镜像，不需要 Docker 账号：
 
 ```bash
 docker pull ghcr.io/bossdsa/bossdsa:latest
 ```
 
-离线备份的用途是防止在线镜像被删除或无法拉取。
+离线备份的作用是防止在线镜像以后被删除或无法拉取。
