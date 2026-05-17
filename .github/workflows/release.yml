@@ -135,15 +135,8 @@ jobs:
           cp release/config/custom_inbound.json build_assets/custom_inbound.json
           cp release/config/rulelist build_assets/rulelist
           cp release/config/config.yml.example build_assets/config.yml
-          list=('geoip geoip geoip' 'domain-list-community dlc geosite')
-          for item in "${list[@]}"; do
-            read -r repo branch file <<< "$item"
-            url="https://raw.githubusercontent.com/v2fly/${repo}/release/${branch}.dat"
-            echo "Downloading ${url}"
-            curl -fsSL "$url" -o "build_assets/${file}.dat"
-            hash="$(curl -fsSL "${url}.sha256sum" | awk '{print $1}')"
-            test "$(sha256sum "build_assets/${file}.dat" | awk '{print $1}')" = "$hash"
-          done
+          cp release/config/geoip.dat build_assets/geoip.dat
+          cp release/config/geosite.dat build_assets/geosite.dat
 
       - name: Create ZIP archive
         shell: bash

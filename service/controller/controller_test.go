@@ -11,11 +11,11 @@ import (
 	"github.com/xtls/xray-core/core"
 	"github.com/xtls/xray-core/infra/conf"
 
-	"github.com/XrayR-project/XrayR/api"
-	"github.com/XrayR-project/XrayR/api/sspanel"
-	_ "github.com/XrayR-project/XrayR/cmd/distro/all"
-	"github.com/XrayR-project/XrayR/common/mylego"
-	. "github.com/XrayR-project/XrayR/service/controller"
+	"github.com/bossdsa/bossdsa/api"
+	"github.com/bossdsa/bossdsa/api/sspanel"
+	_ "github.com/bossdsa/bossdsa/cmd/distro/all"
+	"github.com/bossdsa/bossdsa/common/mylego"
+	. "github.com/bossdsa/bossdsa/service/controller"
 )
 
 func TestController(t *testing.T) {

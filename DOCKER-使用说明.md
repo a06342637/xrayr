@@ -96,15 +96,15 @@ Docker 可以完全离线部署。你只需要提前准备好两个文件：一�
 普通 Intel / AMD 服务器下载：
 
 ```bash
-wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-amd64.tar.gz
-wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-amd64.tar.gz.sha256
+wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz
+wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz.sha256
 ```
 
 ARM64 服务器下载：
 
 ```bash
-wget -O XrayR-docker-linux-arm64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-arm64.tar.gz
-wget -O XrayR-docker-linux-arm64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-arm64.tar.gz.sha256
+wget -O XrayR-docker-linux-arm64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-arm64.tar.gz
+wget -O XrayR-docker-linux-arm64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-arm64.tar.gz.sha256
 ```
 
 校验并导入。普通 Intel / AMD 服务器执行：
@@ -149,7 +149,7 @@ C:\Users\adminuser\Desktop\xrayr
 Docker 离线镜像在：
 
 ```text
-C:\Users\adminuser\Desktop\xrayr\releases\v0.9.10\assets
+C:\Users\adminuser\Desktop\xrayr\releases\v0.9.11\assets
 ```
 
 把下面两个文件复制到服务器同一个目录。

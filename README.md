@@ -2,7 +2,7 @@
 
 这是迁移到 `bossdsa/bossdsa` 仓库的 XrayR。项目内部仍然叫 `XrayR`，命令、二进制名、配置目录也仍然是 `XrayR`，只是下载地址、Release、Docker 镜像地址都改到了当前仓库。
 
-只要这个仓库、Release 或你的本地备份还在，原来的 `XrayR-project/XrayR` 删除仓库、删除 Release、删除 Docker 镜像，都不会影响这里已经发布的 `v0.9.10`。
+只要这个仓库、Release 或你的本地备份还在，原来的 `原上游项目` 删除仓库、删除 Release、删除 Docker 镜像，都不会影响这里已经发布的 `v0.9.11`。
 
 本项目支持在线部署，也支持离线部署。离线部署可以不用 Docker Hub、也不用登录 Docker 账号；只要你提前保存好 Release 附件或桌面本地备份，就能在服务器上导入 Docker 镜像或解压普通安装包运行。
 
@@ -108,14 +108,14 @@ bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/r
 安装指定版本：
 
 ```bash
-bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master) v0.9.10
+bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master) v0.9.11
 ```
 
 如果服务器不支持上面的 `<(...)` 写法，可以分两步执行：
 
 ```bash
 curl -L -H "Accept: application/vnd.github.raw" -o install.sh https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master
-bash install.sh v0.9.10
+bash install.sh v0.9.11
 ```
 
 安装后的主要路径：
@@ -151,7 +151,7 @@ XrayR status         # 查看状态
 XrayR log            # 查看日志
 XrayR config         # 编辑配置
 XrayR update         # 更新到最新版本
-XrayR update v0.9.10 # 更新到指定版本
+XrayR update v0.9.11 # 更新到指定版本
 XrayR version        # 查看版本
 XrayR uninstall      # 卸载
 ```
@@ -316,13 +316,13 @@ docker compose logs -f
 桌面本地备份里也已经保存了 Docker 离线镜像。位置是：
 
 ```bash
-C:\Users\adminuser\Desktop\xrayr\releases\v0.9.10\assets
+C:\Users\adminuser\Desktop\xrayr\releases\v0.9.11\assets
 ```
 
 Release 位置：
 
 ```bash
-https://github.com/bossdsa/bossdsa/releases/tag/v0.9.10
+https://github.com/bossdsa/bossdsa/releases/tag/v0.9.11
 ```
 
 普通 Intel / AMD 服务器下载：
@@ -342,14 +342,14 @@ XrayR-docker-linux-arm64.tar.gz.sha256
 如果你不走 GitHub 下载，也可以直接从桌面本地备份复制同名文件到服务器：
 
 ```bash
-C:\Users\adminuser\Desktop\xrayr\releases\v0.9.10\assets
+C:\Users\adminuser\Desktop\xrayr\releases\v0.9.11\assets
 ```
 
 以普通 Intel / AMD 服务器为例：
 
 ```bash
-wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-amd64.tar.gz
-wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-amd64.tar.gz.sha256
+wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz
+wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz.sha256
 sha256sum -c XrayR-docker-linux-amd64.tar.gz.sha256
 gunzip -c XrayR-docker-linux-amd64.tar.gz | docker load
 ```
@@ -391,7 +391,7 @@ XrayR-linux-arm64-v8a.zip.dgst
 这些文件在 GitHub Release 里，也已经备份到本地桌面：
 
 ```bash
-C:\Users\adminuser\Desktop\xrayr\releases\v0.9.10\assets
+C:\Users\adminuser\Desktop\xrayr\releases\v0.9.11\assets
 ```
 
 把对应 zip 复制到服务器后执行：
@@ -419,7 +419,7 @@ docker run -d --name XrayR --restart=always --network=host \
 Release 下载页：
 
 ```bash
-https://github.com/bossdsa/bossdsa/releases/tag/v0.9.10
+https://github.com/bossdsa/bossdsa/releases/tag/v0.9.11
 ```
 
 常见文件：
@@ -453,7 +453,7 @@ C:\Users\adminuser\Desktop\xrayr
 - 完整 git mirror
 - git bundle 单文件仓库备份
 - 当前源码快照
-- `v0.9.10` Release 的全部 50 个附件
+- `v0.9.11` Release 的全部 50 个附件
 - Docker 离线镜像
 - SHA256 校验文件
 
@@ -471,7 +471,7 @@ Docker 镜像发布到：
 
 ```bash
 ghcr.io/bossdsa/bossdsa:latest
-ghcr.io/bossdsa/bossdsa:v0.9.10
+ghcr.io/bossdsa/bossdsa:v0.9.11
 ```
 
 Docker 离线备份也会上传到同一个 Release 附件里。

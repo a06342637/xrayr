@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/XrayR-project/XrayR/api"
-	"github.com/XrayR-project/XrayR/api/pmpanel"
+	"github.com/bossdsa/bossdsa/api"
+	"github.com/bossdsa/bossdsa/api/pmpanel"
 )
 
 func CreateClient() api.API {

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/XrayR-project/XrayR/api"
-	"github.com/XrayR-project/XrayR/api/sspanel"
+	"github.com/bossdsa/bossdsa/api"
+	"github.com/bossdsa/bossdsa/api/sspanel"
 )
 
 func CreateClient() api.API {

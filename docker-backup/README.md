@@ -15,13 +15,13 @@ DOCKER-使用说明.md
 当前版本：
 
 ```bash
-v0.9.10
+v0.9.11
 ```
 
 Release 地址：
 
 ```bash
-https://github.com/bossdsa/bossdsa/releases/tag/v0.9.10
+https://github.com/bossdsa/bossdsa/releases/tag/v0.9.11
 ```
 
 ## 文件怎么选
@@ -47,8 +47,8 @@ XrayR-docker-linux-arm64.tar.gz.sha256
 普通 Intel / AMD 服务器：
 
 ```bash
-wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-amd64.tar.gz
-wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-amd64.tar.gz.sha256
+wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz
+wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz.sha256
 sha256sum -c XrayR-docker-linux-amd64.tar.gz.sha256
 gunzip -c XrayR-docker-linux-amd64.tar.gz | docker load
 ```
@@ -56,8 +56,8 @@ gunzip -c XrayR-docker-linux-amd64.tar.gz | docker load
 ARM64 服务器：
 
 ```bash
-wget -O XrayR-docker-linux-arm64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-arm64.tar.gz
-wget -O XrayR-docker-linux-arm64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.10/XrayR-docker-linux-arm64.tar.gz.sha256
+wget -O XrayR-docker-linux-arm64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-arm64.tar.gz
+wget -O XrayR-docker-linux-arm64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-arm64.tar.gz.sha256
 sha256sum -c XrayR-docker-linux-arm64.tar.gz.sha256
 gunzip -c XrayR-docker-linux-arm64.tar.gz | docker load
 ```
@@ -128,7 +128,7 @@ C:\Users\adminuser\Desktop\xrayr
 如果 GitHub Release 以后也没了，就从桌面备份里的这个目录拿 Docker 镜像：
 
 ```bash
-C:\Users\adminuser\Desktop\xrayr\releases\v0.9.10\assets
+C:\Users\adminuser\Desktop\xrayr\releases\v0.9.11\assets
 ```
 
 如果 GitHub Release 也打不开，就从这个桌面目录复制离线镜像到服务器：
