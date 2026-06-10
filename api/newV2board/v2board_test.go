@@ -3,8 +3,8 @@ package newV2board_test
 import (
 	"testing"
 
-	"github.com/bossdsa/bossdsa/api"
-	"github.com/bossdsa/bossdsa/api/newV2board"
+	"github.com/a06342637/xrayr/api"
+	"github.com/a06342637/xrayr/api/newV2board"
 )
 
 func CreateClient() api.API {

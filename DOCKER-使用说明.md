@@ -58,7 +58,7 @@ mkdir -p /etc/XrayR
 ```bash
 curl -L -H "Accept: application/vnd.github.raw" \
   -o /etc/XrayR/config.yml \
-  https://api.github.com/repos/bossdsa/bossdsa/contents/release/config/config.yml.example?ref=master
+  https://api.github.com/repos/a06342637/xrayr/contents/release/config/config.yml.example?ref=main
 ```
 
 编辑配置：
@@ -70,7 +70,7 @@ vi /etc/XrayR/config.yml
 拉镜像，不需要 Docker 账号：
 
 ```bash
-docker pull ghcr.io/bossdsa/bossdsa:latest
+docker pull ghcr.io/a06342637/xrayr:latest
 ```
 
 启动：
@@ -78,7 +78,7 @@ docker pull ghcr.io/bossdsa/bossdsa:latest
 ```bash
 docker run -d --name XrayR --restart=always --network=host \
   -v /etc/XrayR:/etc/XrayR \
-  ghcr.io/bossdsa/bossdsa:latest
+  ghcr.io/a06342637/xrayr:latest
 ```
 
 查看日志：
@@ -96,15 +96,15 @@ Docker 可以完全离线部署。你只需要提前准备好两个文件：一�
 普通 Intel / AMD 服务器下载：
 
 ```bash
-wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz
-wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz.sha256
+wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/a06342637/xrayr/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz
+wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/a06342637/xrayr/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz.sha256
 ```
 
 ARM64 服务器下载：
 
 ```bash
-wget -O XrayR-docker-linux-arm64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-arm64.tar.gz
-wget -O XrayR-docker-linux-arm64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-arm64.tar.gz.sha256
+wget -O XrayR-docker-linux-arm64.tar.gz https://github.com/a06342637/xrayr/releases/download/v0.9.11/XrayR-docker-linux-arm64.tar.gz
+wget -O XrayR-docker-linux-arm64.tar.gz.sha256 https://github.com/a06342637/xrayr/releases/download/v0.9.11/XrayR-docker-linux-arm64.tar.gz.sha256
 ```
 
 校验并导入。普通 Intel / AMD 服务器执行：
@@ -347,11 +347,11 @@ docker images | grep -E 'bossdsa|xrayr'
 在线更新：
 
 ```bash
-docker pull ghcr.io/bossdsa/bossdsa:latest
+docker pull ghcr.io/a06342637/xrayr:latest
 docker rm -f XrayR
 docker run -d --name XrayR --restart=always --network=host \
   -v /etc/XrayR:/etc/XrayR \
-  ghcr.io/bossdsa/bossdsa:latest
+  ghcr.io/a06342637/xrayr:latest
 ```
 
 离线更新：
@@ -380,7 +380,7 @@ docker logs XrayR
 拉不到在线镜像：
 
 ```bash
-docker pull ghcr.io/bossdsa/bossdsa:latest
+docker pull ghcr.io/a06342637/xrayr:latest
 ```
 
 如果网络拉不下来，改用离线镜像 `XrayR-docker-linux-*.tar.gz`。

@@ -19,7 +19,7 @@ import (
 	"github.com/sagernet/sing-shadowsocks/shadowaead_2022"
 	C "github.com/sagernet/sing/common"
 
-	"github.com/bossdsa/bossdsa/api"
+	"github.com/a06342637/xrayr/api"
 )
 
 // APIClient create an api client to the panel.

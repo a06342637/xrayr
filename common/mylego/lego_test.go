@@ -3,7 +3,7 @@ package mylego_test
 import (
 	"testing"
 
-	"github.com/bossdsa/bossdsa/common/mylego"
+	"github.com/a06342637/xrayr/common/mylego"
 )
 
 func TestLegoClient(t *testing.T) {

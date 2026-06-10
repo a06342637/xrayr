@@ -3,9 +3,9 @@ package controller_test
 import (
 	"testing"
 
-	"github.com/bossdsa/bossdsa/api"
-	"github.com/bossdsa/bossdsa/common/mylego"
-	. "github.com/bossdsa/bossdsa/service/controller"
+	"github.com/a06342637/xrayr/api"
+	"github.com/a06342637/xrayr/common/mylego"
+	. "github.com/a06342637/xrayr/service/controller"
 )
 
 func TestBuildV2ray(t *testing.T) {

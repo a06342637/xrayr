@@ -7,7 +7,7 @@ import (
 	"github.com/xtls/xray-core/core"
 	"github.com/xtls/xray-core/infra/conf"
 
-	"github.com/bossdsa/bossdsa/api"
+	"github.com/a06342637/xrayr/api"
 )
 
 // OutboundBuilder build freedom outbound config for addOutbound

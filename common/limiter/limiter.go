@@ -19,7 +19,7 @@ import (
 	"github.com/xtls/xray-core/common/errors"
 	"golang.org/x/time/rate"
 
-	"github.com/bossdsa/bossdsa/api"
+	"github.com/a06342637/xrayr/api"
 )
 
 type UserInfo struct {

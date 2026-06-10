@@ -27,8 +27,8 @@ import (
 	"github.com/xtls/xray-core/transport"
 	"github.com/xtls/xray-core/transport/pipe"
 
-	"github.com/bossdsa/bossdsa/common/limiter"
-	"github.com/bossdsa/bossdsa/common/rule"
+	"github.com/a06342637/xrayr/common/limiter"
+	"github.com/a06342637/xrayr/common/rule"
 )
 
 var errSniffingTimeout = newError("timeout on sniffing")

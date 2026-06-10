@@ -17,7 +17,7 @@ import (
 	"github.com/xtls/xray-core/proxy/trojan"
 	"github.com/xtls/xray-core/proxy/vless"
 
-	"github.com/bossdsa/bossdsa/api"
+	"github.com/a06342637/xrayr/api"
 )
 
 var AEADMethod = map[shadowsocks.CipherType]uint8{

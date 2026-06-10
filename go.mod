@@ -1,4 +1,4 @@
-module github.com/bossdsa/bossdsa
+module github.com/a06342637/xrayr
 
 go 1.25
 

@@ -15,10 +15,10 @@ import (
 	"github.com/xtls/xray-core/features/policy"
 	"github.com/xtls/xray-core/features/stats"
 
-	"github.com/bossdsa/bossdsa/api"
-	"github.com/bossdsa/bossdsa/app/mydispatcher"
-	"github.com/bossdsa/bossdsa/common/mylego"
-	"github.com/bossdsa/bossdsa/common/serverstatus"
+	"github.com/a06342637/xrayr/api"
+	"github.com/a06342637/xrayr/app/mydispatcher"
+	"github.com/a06342637/xrayr/common/mylego"
+	"github.com/a06342637/xrayr/common/serverstatus"
 )
 
 type LimitInfo struct {

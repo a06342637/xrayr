@@ -2,12 +2,12 @@
 set -euo pipefail
 
 APP_NAME="XrayR"
-REPO="bossdsa/bossdsa"
+REPO="a06342637/xrayr"
 INSTALL_DIR="/usr/local/${APP_NAME}"
 CONFIG_DIR="/etc/${APP_NAME}"
 SERVICE_NAME="${APP_NAME}"
-INSTALL_URL="https://api.github.com/repos/${REPO}/contents/install.sh?ref=master"
-SCRIPT_URL="https://api.github.com/repos/${REPO}/contents/${APP_NAME}.sh?ref=master"
+INSTALL_URL="https://api.github.com/repos/${REPO}/contents/install.sh?ref=main"
+SCRIPT_URL="https://api.github.com/repos/${REPO}/contents/${APP_NAME}.sh?ref=main"
 
 red='\033[0;31m'
 green='\033[0;32m'

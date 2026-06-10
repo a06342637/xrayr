@@ -2,7 +2,7 @@ version: "3"
 
 services:
   xrayr:
-    image: ghcr.io/bossdsa/bossdsa:latest
+    image: ghcr.io/a06342637/xrayr:latest
     volumes:
       - /etc/XrayR:/etc/XrayR/
     restart: always

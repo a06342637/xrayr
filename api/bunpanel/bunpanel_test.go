@@ -3,8 +3,8 @@ package bunpanel_test
 import (
 	"testing"
 
-	"github.com/bossdsa/bossdsa/api"
-	"github.com/bossdsa/bossdsa/api/bunpanel"
+	"github.com/a06342637/xrayr/api"
+	"github.com/a06342637/xrayr/api/bunpanel"
 )
 
 func CreateClient() api.API {

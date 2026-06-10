@@ -21,7 +21,7 @@ v0.9.11
 Release 地址：
 
 ```bash
-https://github.com/bossdsa/bossdsa/releases/tag/v0.9.11
+https://github.com/a06342637/xrayr/releases/tag/v0.9.11
 ```
 
 ## 文件怎么选
@@ -47,8 +47,8 @@ XrayR-docker-linux-arm64.tar.gz.sha256
 普通 Intel / AMD 服务器：
 
 ```bash
-wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz
-wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz.sha256
+wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/a06342637/xrayr/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz
+wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/a06342637/xrayr/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz.sha256
 sha256sum -c XrayR-docker-linux-amd64.tar.gz.sha256
 gunzip -c XrayR-docker-linux-amd64.tar.gz | docker load
 ```
@@ -56,8 +56,8 @@ gunzip -c XrayR-docker-linux-amd64.tar.gz | docker load
 ARM64 服务器：
 
 ```bash
-wget -O XrayR-docker-linux-arm64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-arm64.tar.gz
-wget -O XrayR-docker-linux-arm64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-arm64.tar.gz.sha256
+wget -O XrayR-docker-linux-arm64.tar.gz https://github.com/a06342637/xrayr/releases/download/v0.9.11/XrayR-docker-linux-arm64.tar.gz
+wget -O XrayR-docker-linux-arm64.tar.gz.sha256 https://github.com/a06342637/xrayr/releases/download/v0.9.11/XrayR-docker-linux-arm64.tar.gz.sha256
 sha256sum -c XrayR-docker-linux-arm64.tar.gz.sha256
 gunzip -c XrayR-docker-linux-arm64.tar.gz | docker load
 ```
@@ -150,7 +150,7 @@ XrayR-docker-linux-arm64.tar.gz.sha256
 如果 GitHub Container Registry 能正常访问，可以直接拉在线镜像，不需要 Docker 账号：
 
 ```bash
-docker pull ghcr.io/bossdsa/bossdsa:latest
+docker pull ghcr.io/a06342637/xrayr:latest
 ```
 
 离线备份的作用是防止在线镜像以后被删除或无法拉取。

@@ -16,7 +16,7 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 
-	"github.com/bossdsa/bossdsa/panel"
+	"github.com/a06342637/xrayr/panel"
 )
 
 var (

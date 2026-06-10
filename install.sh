@@ -2,7 +2,7 @@
 set -euo pipefail
 
 APP_NAME="XrayR"
-REPO="bossdsa/bossdsa"
+REPO="a06342637/xrayr"
 INSTALL_DIR="/usr/local/${APP_NAME}"
 CONFIG_DIR="/etc/${APP_NAME}"
 SERVICE_FILE="/etc/systemd/system/${APP_NAME}.service"
@@ -128,7 +128,7 @@ EOF
 
 install_manager() {
   curl -fsSL -H "Accept: application/vnd.github.raw" \
-    "https://api.github.com/repos/${REPO}/contents/${APP_NAME}.sh?ref=master" \
+    "https://api.github.com/repos/${REPO}/contents/${APP_NAME}.sh?ref=main" \
     -o "${MANAGER_BIN}"
   chmod +x "${MANAGER_BIN}"
   ln -sf "${MANAGER_BIN}" /usr/bin/xrayr

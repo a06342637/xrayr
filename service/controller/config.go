@@ -1,8 +1,8 @@
 package controller
 
 import (
-	"github.com/bossdsa/bossdsa/common/limiter"
-	"github.com/bossdsa/bossdsa/common/mylego"
+	"github.com/a06342637/xrayr/common/limiter"
+	"github.com/a06342637/xrayr/common/mylego"
 )
 
 type Config struct {

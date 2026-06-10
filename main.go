@@ -3,7 +3,7 @@ package main
 import (
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bossdsa/bossdsa/cmd"
+	"github.com/a06342637/xrayr/cmd"
 )
 
 func main() {

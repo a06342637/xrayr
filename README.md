@@ -1,6 +1,6 @@
 # XrayR 中文部署说明
 
-这是迁移到 `bossdsa/bossdsa` 仓库的 XrayR。项目内部仍然叫 `XrayR`，命令、二进制名、配置目录也仍然是 `XrayR`，只是下载地址、Release、Docker 镜像地址都改到了当前仓库。
+这是迁移到 `a06342637/xrayr` 仓库的 XrayR。项目内部仍然叫 `XrayR`，命令、二进制名、配置目录也仍然是 `XrayR`，只是下载地址、Release、Docker 镜像地址都改到了当前仓库。
 
 只要这个仓库、Release 或你的本地备份还在，原来的 `原上游项目` 删除仓库、删除 Release、删除 Docker 镜像，都不会影响这里已经发布的 `v0.9.11`。
 
@@ -11,13 +11,13 @@
 普通 Linux 服务器建议用一键安装：
 
 ```bash
-bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master)
+bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/a06342637/xrayr/contents/install.sh?ref=main)
 ```
 
 Docker 服务器建议用在线镜像：
 
 ```bash
-docker pull ghcr.io/bossdsa/bossdsa:latest
+docker pull ghcr.io/a06342637/xrayr:latest
 ```
 
 Docker 详细教程看这里：
@@ -102,19 +102,19 @@ linux/arm64
 在 Linux 服务器上使用 `root` 执行：
 
 ```bash
-bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master)
+bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/a06342637/xrayr/contents/install.sh?ref=main)
 ```
 
 安装指定版本：
 
 ```bash
-bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master) v0.9.11
+bash <(curl -Ls -H "Accept: application/vnd.github.raw" https://api.github.com/repos/a06342637/xrayr/contents/install.sh?ref=main) v0.9.11
 ```
 
 如果服务器不支持上面的 `<(...)` 写法，可以分两步执行：
 
 ```bash
-curl -L -H "Accept: application/vnd.github.raw" -o install.sh https://api.github.com/repos/bossdsa/bossdsa/contents/install.sh?ref=master
+curl -L -H "Accept: application/vnd.github.raw" -o install.sh https://api.github.com/repos/a06342637/xrayr/contents/install.sh?ref=main
 bash install.sh v0.9.11
 ```
 
@@ -250,7 +250,7 @@ cp release/config/config.yml.example /etc/XrayR/config.yml
 如果服务器上没有源码，可以直接从 GitHub 下载模板：
 
 ```bash
-curl -L -H "Accept: application/vnd.github.raw" -o /etc/XrayR/config.yml https://api.github.com/repos/bossdsa/bossdsa/contents/release/config/config.yml.example?ref=master
+curl -L -H "Accept: application/vnd.github.raw" -o /etc/XrayR/config.yml https://api.github.com/repos/a06342637/xrayr/contents/release/config/config.yml.example?ref=main
 ```
 
 编辑配置：
@@ -276,10 +276,10 @@ Nodes:
 运行容器：
 
 ```bash
-docker pull ghcr.io/bossdsa/bossdsa:latest
+docker pull ghcr.io/a06342637/xrayr:latest
 docker run -d --name XrayR --restart=always --network=host \
   -v /etc/XrayR:/etc/XrayR \
-  ghcr.io/bossdsa/bossdsa:latest
+  ghcr.io/a06342637/xrayr:latest
 ```
 
 查看日志：
@@ -322,7 +322,7 @@ C:\Users\adminuser\Desktop\xrayr\releases\v0.9.11\assets
 Release 位置：
 
 ```bash
-https://github.com/bossdsa/bossdsa/releases/tag/v0.9.11
+https://github.com/a06342637/xrayr/releases/tag/v0.9.11
 ```
 
 普通 Intel / AMD 服务器下载：
@@ -348,8 +348,8 @@ C:\Users\adminuser\Desktop\xrayr\releases\v0.9.11\assets
 以普通 Intel / AMD 服务器为例：
 
 ```bash
-wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz
-wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/bossdsa/bossdsa/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz.sha256
+wget -O XrayR-docker-linux-amd64.tar.gz https://github.com/a06342637/xrayr/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz
+wget -O XrayR-docker-linux-amd64.tar.gz.sha256 https://github.com/a06342637/xrayr/releases/download/v0.9.11/XrayR-docker-linux-amd64.tar.gz.sha256
 sha256sum -c XrayR-docker-linux-amd64.tar.gz.sha256
 gunzip -c XrayR-docker-linux-amd64.tar.gz | docker load
 ```
@@ -419,7 +419,7 @@ docker run -d --name XrayR --restart=always --network=host \
 Release 下载页：
 
 ```bash
-https://github.com/bossdsa/bossdsa/releases/tag/v0.9.11
+https://github.com/a06342637/xrayr/releases/tag/v0.9.11
 ```
 
 常见文件：
@@ -470,8 +470,8 @@ README-备份说明.md
 Docker 镜像发布到：
 
 ```bash
-ghcr.io/bossdsa/bossdsa:latest
-ghcr.io/bossdsa/bossdsa:v0.9.11
+ghcr.io/a06342637/xrayr:latest
+ghcr.io/a06342637/xrayr:v0.9.11
 ```
 
 Docker 离线备份也会上传到同一个 Release 附件里。

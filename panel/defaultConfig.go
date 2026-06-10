@@ -1,6 +1,6 @@
 package panel
 
-import "github.com/bossdsa/bossdsa/service/controller"
+import "github.com/a06342637/xrayr/service/controller"
 
 func getDefaultLogConfig() *LogConfig {
 	return &LogConfig{

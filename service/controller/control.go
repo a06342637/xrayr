@@ -14,8 +14,8 @@ import (
 	"github.com/xtls/xray-core/proxy"
 	"github.com/xtls/xray-core/transport"
 
-	"github.com/bossdsa/bossdsa/api"
-	"github.com/bossdsa/bossdsa/common/limiter"
+	"github.com/a06342637/xrayr/api"
+	"github.com/a06342637/xrayr/common/limiter"
 )
 
 func (c *Controller) removeInbound(tag string) error {
